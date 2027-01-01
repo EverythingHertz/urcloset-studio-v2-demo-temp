@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrCloset — Photoreal Fit Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e0d0c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23d4b95e' font-family='Georgia,serif'>U</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Shared SVG ClipPaths & Crisp 1.5px Stroke Icon Sprite -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <clipPath id="wipe-silk-clip" clipPathUnits="objectBoundingBox">
+        <path id="wipe-silk-clip-path" d="M 0 0 L 1 0 L 1 1 L 0 1 Z" />
+      </clipPath>
+      <clipPath id="compare-elastic-clip" clipPathUnits="objectBoundingBox">
+        <path id="compare-elastic-clip-path" d="M 0.5 0 L 1 0 L 1 1 L 0.5 1 Z" />
+      </clipPath>
+
+      <symbol id="ico-compare" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+        <line x1="12" y1="3" x2="12" y2="21" />
+        <polyline points="8.5 9.5 6 12 8.5 14.5" />
+        <polyline points="15.5 9.5 18 12 15.5 14.5" />
+      </symbol>
+
+      <symbol id="ico-chevrons-h" viewBox="0 0 24 24">
+        <polyline points="9 8 5 12 9 16" />
+        <polyline points="15 8 19 12 15 16" />
+      </symbol>
+
+      <symbol id="ico-orbit" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="12" rx="9" ry="4.5" />
+        <path d="M 15.5 15.8 L 18 13.8 L 15 12.2" />
+        <circle cx="12" cy="12" r="1.4" />
+      </symbol>
+
+      <symbol id="ico-replay" viewBox="0 0 24 24">
+        <path d="M 4.5 12 A 7.5 7.5 0 1 1 6.7 17.3" />
+        <polyline points="4.5 7.5 4.5 12 9 12" />
+        <polygon points="10.8 9.2 15.6 12 10.8 14.8" />
+      </symbol>
+
+      <symbol id="ico-memory" viewBox="0 0 24 24">
+        <path d="M 6.5 4.5 H 17.5 A 1.5 1.5 0 0 1 19 6 V 20 L 12 16.2 L 5 20 V 6 A 1.5 1.5 0 0 1 6.5 4.5 Z" />
+        <line x1="9" y1="9.5" x2="15" y2="9.5" />
+      </symbol>
+
+      <symbol id="ico-play" viewBox="0 0 24 24">
+        <polygon points="7.5 5.5 18.5 12 7.5 18.5" />
+      </symbol>
+
+      <symbol id="ico-pause" viewBox="0 0 24 24">
+        <line x1="8.5" y1="5.5" x2="8.5" y2="18.5" />
+        <line x1="15.5" y1="5.5" x2="15.5" y2="18.5" />
+      </symbol>
+
+      <symbol id="ico-skip" viewBox="0 0 24 24">
+        <polygon points="5.5 6.5 14.5 12 5.5 17.5" />
+        <line x1="18" y1="6.5" x2="18" y2="17.5" />
+      </symbol>
+
+      <symbol id="ico-volume-off" viewBox="0 0 24 24">
+        <polygon points="4 9.5 8.5 9.5 13.5 5.5 13.5 18.5 8.5 14.5 4 14.5" />
+        <line x1="17" y1="9.5" x2="21" y2="14.5" />
+        <line x1="21" y1="9.5" x2="17" y2="14.5" />
+      </symbol>
+
+      <symbol id="ico-volume-on" viewBox="0 0 24 24">
+        <polygon points="4 9.5 8.5 9.5 13.5 5.5 13.5 18.5 8.5 14.5 4 14.5" />
+        <path d="M 16.8 9.2 A 4.2 4.2 0 0 1 16.8 14.8" />
+        <path d="M 19.3 6.8 A 7.6 7.6 0 0 1 19.3 17.2" />
+      </symbol>
+
+      <symbol id="ico-eye-off" viewBox="0 0 24 24">
+        <path d="M 3 12 C 5.8 7.5 8.8 6 12 6 C 15.2 6 18.2 7.5 21 12" />
+        <path d="M 4.5 14.2 C 6.8 16.9 9.3 18 12 18 C 14.7 18 17.2 16.9 19.5 14.2" />
+        <line x1="4" y1="4" x2="20" y2="20" />
+      </symbol>
+
+      <symbol id="ico-eye" viewBox="0 0 24 24">
+        <path d="M 2.5 12 C 5.5 7 8.7 5.5 12 5.5 C 15.3 5.5 18.5 7 21.5 12 C 18.5 17 15.3 18.5 12 18.5 C 8.7 18.5 5.5 17 2.5 12 Z" />
+        <circle cx="12" cy="12" r="2.8" />
+      </symbol>
+
+      <symbol id="ico-close" viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </symbol>
+
+      <symbol id="ico-arrow-ur" viewBox="0 0 24 24">
+        <line x1="7" y1="17" x2="17" y2="7" />
+        <polyline points="9.5 7 17 7 17 14.5" />
+      </symbol>
+
+      <symbol id="ico-plus" viewBox="0 0 24 24">
+        <line x1="12" y1="5.5" x2="12" y2="18.5" />
+        <line x1="5.5" y1="12" x2="18.5" y2="12" />
+      </symbol>
+
+      <symbol id="ico-trash" viewBox="0 0 24 24">
+        <polyline points="4.5 6.5 19.5 6.5" />
+        <path d="M 9 6.5 V 4.5 H 15 V 6.5" />
+        <path d="M 6.5 6.5 L 7.5 19.5 H 16.5 L 17.5 6.5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="studio-root" data-mode="walk" data-compare="off" data-compare-kind="still" data-ui="visible" data-replay="off" data-drawer="closed">
+
+    <!-- FULL-BLEED PHOTOREAL CINEMA STAGE -->
+    <main id="stage" class="cinema-stage" aria-label="Photoreal Fit Stage">
+      <!-- Dual-buffered video+poster layers for zero-flicker GSAP curved silk wipes -->
+      <div id="layer-a" class="stage-layer is-active">
+        <img id="poster-a" class="stage-poster" src="assets/refs/client_16x9.png" alt="" aria-hidden="true" />
+        <video id="vid-primary" class="stage-video" playsinline muted loop preload="metadata"></video>
+      </div>
+      <div id="layer-b" class="stage-layer">
+        <img id="poster-b" class="stage-poster" src="assets/refs/client_16x9.png" alt="" aria-hidden="true" />
+        <video id="vid-buffer" class="stage-video" playsinline muted loop preload="none"></video>
+      </div>
+
+      <!-- Pixel-Locked 2K Primary Base (visible during still compare) -->
+      <img id="still-primary" class="stage-still" src="assets/refs/client_16x9.png" alt="" aria-hidden="true" />
+
+      <!-- Compare Overlay Layer (clipped dynamically by #compare-elastic-clip) -->
+      <div id="compare-wrap" class="compare-layer" aria-hidden="true">
+        <video id="vid-compare" class="stage-video compare-video" playsinline muted loop preload="none"></video>
+        <img id="still-compare" class="stage-still compare-still" src="assets/refs/gallery_16x9.png" alt="" aria-hidden="true" />
+      </div>
+
+      <!-- Luminous Silk Leading Edge SVG for GSAP 0.65s Curved Wipe -->
+      <svg id="wipe-edge-svg" class="wipe-edge-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="wipe-edge-glow" class="wipe-edge-glow" d="" />
+        <path id="wipe-edge-line" class="wipe-edge-line" d="" />
+      </svg>
+
+      <!-- Architectural vignette keeping floating editorial typography cleanly legible -->
+      <div class="cinema-vignette"></div>
+
+      <!-- Follow-Through Elastic Cubic-Bézier Compare Divider -->
+      <div id="compare-divider" class="compare-divider" aria-hidden="true">
+        <svg id="compare-elastic-svg" class="compare-elastic-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path id="compare-elastic-shadow" class="compare-elastic-shadow" d="" />
+          <path id="compare-elastic-line" class="compare-elastic-line" d="" />
+        </svg>
+
+        <div
+          id="compare-hit-strip"
+          class="compare-hit-strip"
+          role="slider"
+          aria-label="Elastic compare split position"
+          aria-valuemin="8"
+          aria-valuemax="92"
+          aria-valuenow="50"
+          tabindex="0"
+        ></div>
+
+        <button
+          id="compare-knob"
+          class="compare-knob"
+          type="button"
+          tabindex="-1"
+          aria-label="Drag compare divider"
+          title="Drag horizontally to flex the elastic split divider"
+        >
+          <svg class="ico" aria-hidden="true"><use href="#ico-chevrons-h" /></svg>
+        </button>
+
+        <div class="compare-tags-anchor" id="compare-tags-anchor">
+          <span class="compare-tag compare-tag-left" id="compare-label-left">Client Meeting</span>
+          <span class="compare-tag compare-tag-right" id="compare-label-right">Gallery Opening</span>
+        </div>
+      </div>
+
+      <!-- 360° Interactive Orbit HUD -->
+      <div id="orbit-hud" class="orbit-hud" aria-hidden="true">
+        <div class="orbit-pill">
+          <svg class="ico orbit-ico" aria-hidden="true"><use href="#ico-orbit" /></svg>
+          <span class="orbit-hint">Drag across the stage to orbit 360°</span>
+          <span class="orbit-deg" id="orbit-deg">0° Front</span>
+        </div>
+      </div>
+
+      <!-- 10-Second Cinematic Replay Story HUD ("Show Me What Changed") -->
+      <section id="replay-hud" class="replay-hud" aria-label="Cinematic Look Story Replay" aria-live="polite" hidden>
+        <div class="replay-progress" role="presentation">
+          <div class="replay-seg" data-beat="0"><span class="replay-seg-fill"></span></div>
+          <div class="replay-seg" data-beat="1"><span class="replay-seg-fill"></span></div>
+          <div class="replay-seg" data-beat="2"><span class="replay-seg-fill"></span></div>
+          <div class="replay-seg" data-beat="3"><span class="replay-seg-fill"></span></div>
+        </div>
+
+        <div class="replay-body">
+          <div class="replay-copy">
+            <div class="replay-head-row">
+              <h2 class="replay-headline" id="replay-headline">Structured Denim, Jacket On</h2>
+              <span class="replay-clock" id="replay-clock">00.0s / 10.0s</span>
+            </div>
+            <p class="replay-caption" id="replay-caption">
+              <span class="replay-beat-tag" id="replay-beat-label">1:30 PM · Client Meeting</span>
+              <span class="replay-caption-text" id="replay-caption-text">Mid-stride sunlit colonnade drape over citron pleated silk.</span>
+            </p>
+          </div>
+
+          <div class="replay-actions">
+            <button id="btn-replay-pause" class="replay-ctrl-btn" type="button" title="Pause or resume story replay" aria-label="Pause or resume replay">
+              <svg class="ico" id="ico-replay-pause-use" aria-hidden="true"><use href="#ico-pause" /></svg>
+            </button>
+            <button id="btn-replay-skip" class="replay-ctrl-btn" type="button" title="Skip to next story beat" aria-label="Next story beat">
+              <svg class="ico" aria-hidden="true"><use href="#ico-skip" /></svg>
+            </button>
+            <button id="btn-replay-open-memory" class="replay-text-btn" type="button" hidden>
+              Open Wear Memory
+            </button>
+            <button id="btn-replay-exit" class="replay-ctrl-btn" type="button" title="Exit story replay (Esc)" aria-label="Exit story replay">
+              <svg class="ico" aria-hidden="true"><use href="#ico-close" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle loading indicator only while switching uncached clip -->
+      <div id="stage-loading" class="stage-loading" aria-hidden="true">
+        <span class="loading-dot"></span>
+      </div>
+    </main>
+
+    <!-- TOP BAR: LEFT EDITORIAL BRAND + RIGHT WEAR MEMORY TRIGGER -->
+    <header class="studio-topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">UrCloset</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Photoreal Fit Studio</span>
+      </div>
+
+      <button id="btn-wear-memory" class="memory-trigger" type="button" aria-expanded="false" aria-controls="memory-drawer" title="Open Personal Wear Memory (M)">
+        <svg class="ico" aria-hidden="true"><use href="#ico-memory" /></svg>
+        <span class="memory-trigger-label">Wear Memory</span>
+        <span class="memory-count" id="memory-count">4</span>
+      </button>
+    </header>
+
+    <!-- LEFT FLOATING ATELIER RAIL (Vertical Accordion on Desktop, Horizontal Strip on Mobile) -->
+    <aside id="atelier-rail" class="atelier-rail" aria-label="Wardrobe & Scene Controls">
+      <div class="rail-inner">
+        <div class="rail-head">
+          <div class="hero-title-row">
+            <h1 class="hero-title" id="look-title">Client Meeting</h1>
+            <span class="hero-time" id="look-time">1:30 PM</span>
+          </div>
+          <p class="hero-meta" id="look-meta">Cropped Raw-Indigo Denim · Oxblood Knit · Citron Pleated Silk · Sunlit Travertine Colonnade</p>
+        </div>
+
+        <!-- FLIP OCCASION FILTER + EDITORIAL IMAGE ACCORDION -->
+        <section class="control-block accordion-block">
+          <div class="block-label">
+            <span>Wardrobe Looks</span>
+            <span class="block-hint" id="sync-badge">Mid-Stride Sync</span>
+          </div>
+
+          <div id="occasion-filters" class="occasion-filters" role="tablist" aria-label="Filter looks by occasion">
+            <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-occasion="all">All</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-occasion="work">Work</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-occasion="gallery">Gallery</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-occasion="evening">Evening</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-occasion="weekend">Weekend</button>
+          </div>
+
+          <div id="look-accordion" class="look-accordion" role="listbox" aria-label="Select Outfit Look"></div>
+        </section>
+
+        <!-- PLEAT SILK TONE SWATCHES -->
+        <section class="control-block shade-block" id="shade-block">
+          <div class="block-label">
+            <span>Pleat Silk Tone</span>
+            <span class="block-hint" id="shade-name">Citron Silk</span>
+          </div>
+          <div id="shade-list" class="shade-row" role="radiogroup" aria-label="Skirt Tone"></div>
+        </section>
+
+        <!-- COMPARE TARGET CONTROLS (Visible when Compare is active) -->
+        <section class="control-block compare-picker" id="compare-picker" hidden>
+          <div class="block-label">
+            <span>Compare Right Side</span>
+            <span class="block-hint" id="compare-mode-hint">Pixel-Locked 2K</span>
+          </div>
+          <div class="compare-subtoggle">
+            <button id="btn-cmp-still" class="chip-btn is-active" type="button">Pixel-Locked 2K</button>
+            <button id="btn-cmp-motion" class="chip-btn" type="button">Live Motion</button>
+          </div>
+          <div id="compare-options" class="chip-row"></div>
+        </section>
+
+        <!-- ARCHITECTURE FOOTNOTE -->
+        <details class="arch-note">
+          <summary>Private Neural Fit Architecture</summary>
+          <p>
+            On-device anthropometric ratios and clothed silhouette bounds stay strictly local (0 KB body mesh uploaded) and condition the photorealistic neural renderer for natural stride, hair, and silk drape.
+          </p>
+        </details>
+      </div>
+    </aside>
+
+    <!-- SLIDE-OVER PERSONAL WEAR MEMORY DRAWER -->
+    <aside id="memory-drawer" class="memory-drawer" role="dialog" aria-modal="false" aria-label="Personal Wear Memory" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title">Wear Memory</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle">Citron Pleated Silk · 4 logged wears</p>
+        </div>
+        <button id="btn-close-drawer" class="drawer-close-btn" type="button" aria-label="Close Wear Memory">
+          <svg class="ico" aria-hidden="true"><use href="#ico-close" /></svg>
+        </button>
+      </div>
+
+      <div id="memory-list" class="memory-list" aria-live="polite"></div>
+
+      <form id="memory-form" class="memory-form" autocomplete="off">
+        <div class="form-title">Log a Fit &amp; Wear Note</div>
+        <div class="form-row-split">
+          <label class="field-group">
+            <span class="field-label">Look</span>
+            <select id="note-look-select" class="field-input" required></select>
+          </label>
+          <label class="field-group">
+            <span class="field-label">Duration / Venue</span>
+            <input id="note-context-input" class="field-input" type="text" placeholder="e.g. 3h · Board Lunch" maxlength="44" required />
+          </label>
+        </div>
+        <label class="field-group">
+          <span class="field-label">Fit &amp; Comfort Observation</span>
+          <textarea id="note-body-input" class="field-textarea" rows="3" placeholder="Waistband comfort, pleat rebound, footwear pairing..." maxlength="280" required></textarea>
+        </label>
+        <button class="save-note-btn" type="submit">
+          <svg class="ico" aria-hidden="true"><use href="#ico-plus" /></svg>
+          <span>Save Fit Note</span>
+        </button>
+      </form>
+    </aside>
+
+    <!-- BOTTOM MINIMAL TRANSPORT & INTERACTION DOCK -->
+    <nav class="transport-dock" aria-label="Playback and Studio Modes">
+      <div class="dock-group segmented">
+        <button id="btn-mode-walk" class="dock-btn is-active" type="button" data-mode="walk" title="Natural editorial walk &amp; stride">
+          <span class="label-full">Living Walk</span><span class="label-compact">Walk</span>
+        </button>
+        <button id="btn-mode-orbit" class="dock-btn" type="button" data-mode="orbit" title="Drag left or right to orbit 360°">
+          <span class="label-full">Drag 360°</span><span class="label-compact">360°</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div class="dock-group">
+        <button id="btn-compare" class="dock-btn has-ico" type="button" title="Elastic split compare (C)">
+          <svg class="ico" aria-hidden="true"><use href="#ico-compare" /></svg>
+          <span class="dock-label">Compare</span>
+        </button>
+        <button id="btn-replay" class="dock-btn has-ico replay-accent-btn" type="button" title="10-second choreographed transformation replay (R)">
+          <svg class="ico" aria-hidden="true"><use href="#ico-replay" /></svg>
+          <span class="dock-label">Replay Story</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div class="dock-group">
+        <button id="btn-play" class="dock-btn icon-only" type="button" title="Play / Pause (Space)" aria-label="Pause playback">
+          <svg class="ico" id="ico-play-use" aria-hidden="true"><use href="#ico-pause" /></svg>
+        </button>
+        <button id="btn-slowmo" class="dock-btn mono-btn" type="button" title="Toggle 0.5x slow-motion drape inspection">
+          1.0x
+        </button>
+        <button id="btn-audio" class="dock-btn icon-only" type="button" title="Toggle ambient footsteps &amp; silk sound" aria-label="Unmute audio">
+          <svg class="ico" id="ico-audio-use" aria-hidden="true"><use href="#ico-volume-off" /></svg>
+        </button>
+      </div>
+
+      <span class="dock-divider hide-on-xs" aria-hidden="true"></span>
+
+      <button id="btn-hide-ui" class="dock-btn has-ico ghost-btn" type="button" title="Hide interface (H)">
+        <svg class="ico" aria-hidden="true"><use href="#ico-eye-off" /></svg>
+        <span class="dock-label hide-on-sm">Hide UI</span>
+      </button>
+    </nav>
+
+    <!-- Floating restore pill when UI is hidden -->
+    <button id="btn-show-ui" class="restore-ui-btn" type="button" title="Show Studio Controls (H)">
+      <svg class="ico" aria-hidden="true"><use href="#ico-eye" /></svg>
+      <span>Show Controls</span>
+    </button>
+  </div>
+
+  <script src="vendor/gsap.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

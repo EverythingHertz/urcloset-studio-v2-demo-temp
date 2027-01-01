@@ -1,0 +1,91 @@
+{
+  "orbitVideo": "assets/media/client_orbit360_scrub.mp4",
+  "looks": [
+    {
+      "id": "client",
+      "name": "Client Meeting",
+      "time": "1:30 PM",
+      "subtitle": "Raw-Indigo Cropped Denim · Sunlit Colonnade",
+      "meta": "Cropped Raw-Indigo Denim · Oxblood Knit · Citron Pleated Silk · Sunlit Travertine Colonnade",
+      "thumb": "assets/refs/client_16x9.png",
+      "still": "assets/refs/client_16x9.png",
+      "video": "assets/media/client_walk.mp4",
+      "syncGroup": "colonnade",
+      "supportsShades": true
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery Opening",
+      "time": "6:30 PM",
+      "subtitle": "Draped Burgundy Top · Warm Evening Museum",
+      "meta": "Draped Burgundy Asymmetric Long-Sleeve · Citron Pleated Silk · Warm Evening Gallery Lighting",
+      "thumb": "assets/refs/gallery_16x9.png",
+      "still": "assets/refs/gallery_16x9.png",
+      "video": "assets/media/gallery_walk.mp4",
+      "syncGroup": "colonnade",
+      "supportsShades": false
+    },
+    {
+      "id": "restaurant",
+      "name": "Candlelit Dinner",
+      "time": "7:30 PM",
+      "subtitle": "Draped Burgundy Top · Warm Amber Restaurant",
+      "meta": "Draped Burgundy Asymmetric Top · Citron Pleated Silk · 7:30 PM Candlelit Fine-Dining Interior",
+      "thumb": "assets/refs/restaurant_16x9_2026-12-21_6ccd.png",
+      "still": "assets/refs/restaurant_16x9_2026-12-21_6ccd.png",
+      "video": "assets/media/restaurant_walk.mp4",
+      "syncGroup": "colonnade",
+      "supportsShades": false
+    },
+    {
+      "id": "market",
+      "name": "Saturday Market",
+      "time": "10:30 AM",
+      "subtitle": "Cobalt Rugby Polo · Red Mary Janes · Paris",
+      "meta": "Cobalt & Ivory Striped Rugby Polo · Citron Pleated Silk · Glossy Red Mary Janes · Sunlit Flower Market",
+      "thumb": "assets/refs/market_ref.png",
+      "still": "assets/refs/market_ref.png",
+      "video": "assets/media/market_walk_clean.mp4",
+      "syncGroup": "market",
+      "supportsShades": false
+    },
+    {
+      "id": "rain",
+      "name": "Rainy Commute",
+      "time": "4:15 PM",
+      "subtitle": "Vermilion Lacquer Bomber · Rain-Slick Stone",
+      "meta": "Glossy Vermilion Cropped Rain Bomber · Citron Pleated Silk · Espresso Lug Chelsea Boots · Rain Colonnade",
+      "thumb": "assets/refs/rain_ref.png",
+      "still": "assets/refs/rain_ref.png",
+      "video": "assets/media/rain_walk.mp4",
+      "syncGroup": "rain",
+      "supportsShades": false
+    }
+  ],
+  "shades": [
+    {
+      "id": "citron",
+      "label": "Citron",
+      "fullName": "Citron Silk",
+      "swatch": "#c9b91b",
+      "still": "assets/refs/client_16x9.png",
+      "video": "assets/media/client_walk.mp4"
+    },
+    {
+      "id": "emerald",
+      "label": "Emerald",
+      "fullName": "Deep Emerald Silk",
+      "swatch": "#1b6b4c",
+      "still": "assets/refs/emerald_16x9_2026-12-21_612e.png",
+      "video": "assets/media/emerald_walk.mp4"
+    },
+    {
+      "id": "ivory",
+      "label": "Ivory",
+      "fullName": "Champagne Ivory Silk",
+      "swatch": "#e4dac6",
+      "still": "assets/refs/ivory_16x9_2026-12-21_ca71.png",
+      "video": "assets/media/ivory_walk.mp4"
+    }
+  ]
+}
